@@ -1,0 +1,254 @@
+.page-hero {
+    &--about {
+        background-image: url('../img/intro-about.png');
+        background-size: cover;
+        background-position: right center;
+        padding: 72px 0;
+        margin-top: 10px;
+    }
+
+    &--location {
+        background-image: url('../img/intro-location.png');
+        background-size: cover;
+        background-position: center;
+        padding: 72px 0;
+        margin-top: 10px;
+    }
+
+    &--careers {
+        background-image: url('../img/intro-careers.png');
+        background-size: cover;
+        background-position: center;
+        padding: 72px 0;
+        margin-top: 10px;
+    }
+
+    &__title {
+        font-family: $font-mono;
+        font-weight: 700;
+        font-size: 56px;
+        line-height: 56px;
+        letter-spacing: -2.5px;
+        color: $white;
+        max-width: 500px;
+    }
+
+    @include tablet {
+        &--about {
+            background-position: center;
+        }
+
+        &__title {
+            font-size: 44px;
+            line-height: 48px;
+            text-align: center;
+            max-width: 100%;
+        }
+    }
+
+    @include mobile {
+        &__title {
+            font-size: 36px;
+            line-height: 40px;
+        }
+    }
+}
+
+// ============================================
+// ABOUT CONTENT
+// ============================================
+.about-content {
+    padding: 80px 0;
+
+    &__block {
+        display: flex;
+        align-items: center;
+        gap: 80px;
+        margin-bottom: 120px;
+        position: relative;
+
+        &:last-child {
+            margin-bottom: 0;
+        }
+
+        &:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+    }
+
+    &__image {
+        border-radius: 50%;
+        flex-shrink: 0;
+        max-width: 445px;
+        max-height: 445px;
+        position: relative;
+        z-index: 1;
+    }
+
+    &__text {
+        flex: 1;
+    }
+
+    &__title {
+        font-family: $font-mono;
+        font-weight: 700;
+        font-size: 48px;
+        line-height: 48px;
+        letter-spacing: -2.14px;
+        color: $blue;
+        max-width: 445px;
+        margin-bottom: 24px;
+    }
+
+    &__desc {
+        @include body-text();
+        max-width: 445px;
+    }
+
+    &__block--right-deco {
+        &::before {
+            content: '';
+            position: absolute;
+            right: -15%;
+            bottom: 20%;
+            width: 734px;
+            height: 160px;
+            background: url('../img/first-flex.svg') no-repeat;
+            background-size: contain;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            right: -30%;
+            top: 10%;
+            width: 445px;
+            height: 445px;
+            border-radius: 50%;
+            background: $whitesmoke;
+            z-index: 0;
+        }
+    }
+
+    &__block--left-deco {
+        &::before {
+            content: '';
+            position: absolute;
+            left: -15%;
+            top: 10%;
+            width: 734px;
+            height: 160px;
+            background: url('../img/second-flex.svg') no-repeat;
+            background-size: contain;
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: -30%;
+            top: 10%;
+            width: 445px;
+            height: 445px;
+            border-radius: 50%;
+            background: $whitesmoke;
+            z-index: 0;
+        }
+    }
+
+    @include tablet {
+        &__block {
+            flex-direction: column !important;
+            gap: 40px;
+            text-align: center;
+        }
+
+        &__title {
+            font-size: 40px;
+            line-height: 42px;
+            max-width: 100%;
+        }
+
+        &__desc {
+            max-width: 100%;
+        }
+
+        &__image {
+            max-width: 300px;
+            max-height: 300px;
+        }
+    }
+
+    @include mobile {
+        &__block--right-deco::after,
+        &__block--left-deco::after {
+            display: none;
+        }
+
+        &__block--right-deco::before {
+            right: -30%;
+            width: 300px;
+            height: 80px;
+        }
+
+        &__block--left-deco::before {
+            left: -30%;
+            width: 300px;
+            height: 80px;
+        }
+
+        &__title {
+            font-size: 32px;
+            line-height: 34px;
+        }
+
+        &__image {
+            max-width: 250px;
+            max-height: 250px;
+        }
+    }
+}
+
+// ============================================
+// LOCATION & CAREERS CONTENT
+// ============================================
+.location-content,
+.careers-content {
+    padding: 80px 0;
+
+    &__grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+    &__card {
+        background: $whitesmoke;
+        padding: 40px 30px;
+        border-radius: 8px;
+        text-align: center;
+        transition: 0.3s ease;
+
+        &:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+    }
+
+    &__city,
+    &__position {
+        @include title-medium();
+        margin-bottom: 8px;
+    }
+
+    &__address,
+    &__location {
+        @include body-text();
+        margin-bottom: 20px;
+    }
+
+    @include mobile {
+        &__grid {
+            grid-template-columns: 1fr;
+        }
+    }
+}

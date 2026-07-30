@@ -1,0 +1,121 @@
+.faqs__row-item {
+  list-style: none;
+  margin-bottom: 24px;
+  width: 700px;
+  padding: 30px 40px;
+  margin-bottom: 16px;
+  background-color: #E5ECF4;
+}
+
+.faqs__row-label {
+  font-family: 'Space Mono', monospace;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 28px;
+  letter-spacing: -1.07px;
+  color: $blue;
+  display: block;
+  position: relative;
+  cursor: pointer;
+  padding-right: 30px;
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    background-image: url(../../img/arrow__down.svg);
+    background-size: contain;
+    background-repeat: no-repeat;
+    transition: transform 0.3s ease;
+  }
+}
+
+.faqs__row-item-text {
+  display: none;
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+
+.faqs__row-input:checked+.faqs__row-label {
+  &::after {
+    transform: translateY(-50%) rotate(180deg);
+  }
+}
+
+.faqs__row-input:checked~.faqs__row-item-text {
+  display: block;
+}
+
+.faqs__main-title {
+  @include title;
+  text-align: center;
+  margin: 120px 0 64px 0;
+  color: $blue;
+}
+
+.faqs__title {
+  @include title;
+  display: flex;
+  justify-content: start;
+  color: $blue;
+}
+
+.faqs__row-item {
+  p {
+    font-family: Lexend Deca;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 25px;
+    letter-spacing: 0px;
+    color: #495567;
+  }
+}
+
+.faqs__row-item:hover {
+  background-color: #FFF4DF;
+}
+
+.faqs__row {
+  margin-bottom: 100px;
+}
+
+@media only screen and (max-width: 900px) {
+  .faqs__row {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .faqs__row {
+    max-width: 100%;
+  }
+
+  .faqs {
+    margin-top: 3 0px;
+  }
+
+  .faqs__title {
+    margin-bottom: 40px;
+  }
+  .faqs__content{
+    padding: 0px 80px;
+  }
+}
+@media only screen and (max-width: 700px) {
+  .faqs__row-item{
+    max-width: 70%;
+    margin: 40px auto;
+  }
+
+}
+@media only screen and (max-width: 500px) {
+  .faqs__row-item{
+    max-width: 50%;
+    margin: 20px auto;
+  }
+
+}

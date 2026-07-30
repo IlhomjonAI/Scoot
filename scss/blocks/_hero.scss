@@ -1,0 +1,144 @@
+.hero {
+    background-image: url('../../img/hero__bg.jpg');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    background-color: $blue;
+    padding: 115px 0;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 203px;
+        height: 15px;
+        background-color: $yellow;
+        z-index: 1;
+    }
+
+    &::after {
+        content: "";
+        position: absolute;
+        top: 55%;
+        right: 300px;
+        width: 447px;
+        height: 138px;
+        background-image: url('../../img/row__img.svg');
+        background-repeat: no-repeat;
+        background-size: contain;
+        z-index: 1;
+    }
+
+    &__text {
+        max-width: 500px;
+        position: relative;
+        z-index: 2;
+    }
+
+    &__title {
+        @include title;
+    }
+
+    &__paragraph {
+        @include paragraph;
+        margin-top: 40px;
+        margin-bottom: 40px;
+        margin-left: 80px;
+    }
+
+    &__btn {
+        @include link;
+        &:hover {
+            @include link--active;
+        }
+    }
+
+    &__img {
+        max-width: 500px;
+        position: relative;
+        z-index: 2;
+
+        img {
+            width: 100%;
+            height: auto;
+        }
+    }
+}
+
+@media only screen and (max-width: 1024px) {
+    .hero {
+        padding: 137px 0;
+
+        &::before {
+            display: none;
+        }
+
+        &::after {
+            top: auto;
+            bottom: 30px;
+            left: -140px;
+            width: 447px;
+            height: 138px;
+        }
+
+        .hero__link {
+            flex-direction: column-reverse;
+            gap: 34px;
+            text-align: center;
+            justify-content: center;
+        }
+
+        &__text {
+            max-width: 573px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        &__title {
+            font-size: 56px;
+            line-height: 56px;
+            letter-spacing: -2.5px;
+        }
+
+        &__paragraph {
+            margin-top: 24px;
+            margin-bottom: 34px;
+            margin-left: 0;
+        }
+
+        &__img {
+            display: none;
+        }
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .hero {
+        padding: 115px 0;
+
+        &::after {
+            left: -180px;
+            bottom: 20px;
+        }
+
+        &__text {
+            max-width: 311px;
+        }
+
+        &__title {
+            font-size: 40px;
+            line-height: 40px;
+            letter-spacing: -1.79px;
+        }
+
+        &__paragraph {
+            margin-top: 24px;
+            margin-bottom: 34px;
+        }
+    }
+}

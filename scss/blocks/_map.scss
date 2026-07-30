@@ -1,0 +1,125 @@
+.map {
+    margin: 120px auto;
+
+    .map__img {
+        margin-top: 100px;
+        margin-bottom: 100px;
+        background-image: url('../../img/map.png');
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: center;
+        width: 100%;
+        height: 543px;
+    }
+
+
+    .map__locations {
+        width: 100%;
+        display: none;
+        margin-bottom: 80px;
+
+        &__country {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding: 0 20px;
+        }
+
+        .country__item {
+            width: 100%;
+            max-width: 311px;
+            display: flex;
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 24px;
+            line-height: 28px;
+            letter-spacing: -1.07px;
+            color: #495567;
+            background-color: #FFF4DF;
+            width: 100%;
+            height: 72px;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            padding: 22px 100px;
+            margin-top: 16px;
+
+            &:hover {
+                background-color: #e5ecf4;
+            }
+        }
+    }
+
+    .map__contact {
+        h2 {
+            max-width: 351px;
+            font-family: Space Mono;
+            font-weight: 700;
+            font-size: 48px;
+            line-height: 48px;
+            letter-spacing: -2.14px;
+            color: $blue;
+        }
+
+        p {
+            max-width: 445px;
+            font-family: Lexend Deca;
+            font-weight: 400;
+            font-size: 15px;
+            line-height: 25px;
+            letter-spacing: 0px;
+            color: $grey;
+        }
+
+        a {
+            @include link;
+
+            &:hover {
+                @include link--active
+            }
+        }
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .map__contact {
+        display: flex;
+        flex-direction: column;
+        gap: 50px;
+
+        h2 {
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        a {
+            text-align: center;
+        }
+    }
+}
+
+@media only screen and (max-width: 525px) {
+    .map__locations {
+        display: flex !important;
+        justify-content: center;
+        margin-top: 40px;
+    }
+
+    .map__img {
+        background-image: url(../../img/map__responsive.png) !important;
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: center;
+    }
+}

@@ -1,0 +1,69 @@
+.jobs {
+    padding: 60px 0 120px;
+
+    &__list {
+        gap: 24px;
+    }
+
+    &__item {
+        background-color: $whitesmoke;
+        padding: 32px 40px;
+        width: 100%;
+        transition: background-color 0.3s ease-in-out;
+
+        &:hover {
+            background-color: #f2f5f9;
+        }
+    }
+
+    &__info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    &__title {
+        @include title;
+        color: $blue;
+        font-size: 24px;
+        line-height: 28px;
+        letter-spacing: -1.07px;
+    }
+
+    &__location {
+        @include paragraph;
+        color: $blue;
+    }
+
+    &__btn {
+        @include link;
+        display: inline-block;
+
+        &:hover {
+            @include link--active;
+        }
+    }
+}
+
+@media only screen and (max-width: 768px) {
+    .jobs {
+        padding: 32px 0 64px;
+
+        &__item {
+            flex-direction: column !important;
+            text-align: center;
+            gap: 16px;
+            padding: 32px 24px;
+        }
+
+        &__title {
+            font-size: 18px;
+            line-height: 24px;
+            letter-spacing: -0.8px;
+        }
+
+        &__btn {
+            width: 100%;
+        }
+    }
+}
